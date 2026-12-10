@@ -1,0 +1,58 @@
+:root {
+  color-scheme: dark;
+  --bg: #121212;
+  --surface: #1c1b18;
+  --surface-2: #23211c;
+  --line: rgba(245, 240, 230, 0.10);
+  --gold: #c9a45c;
+  --gold-hover: #d8b772;
+  --gold-soft: rgba(201, 164, 92, 0.14);
+  --ivory: #f5f0e6;
+  --grey: #9a958c;
+  --done: #22c55e;
+  --prog: #3b82f6;
+  --cancel: #ef4444;
+  --display: 'Bebas Neue', sans-serif;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 14px;
+  background: #090909;
+  color: var(--ivory);
+  font-family: var(--sans);
+}
+
+button,
+input,
+select,
+textarea { font: inherit; }
+
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+button:disabled { cursor: not-allowed; }

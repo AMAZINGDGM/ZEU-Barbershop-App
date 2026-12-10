@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121212">
+  <title>ZEU Barbershop — One app. Three roles.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="phone">
+    <header class="top">
+      <button class="brand" onclick="goCust('home')" aria-label="ZEU Barbershop home">
+        <b>ZEU</b><small>BARBERSHOP</small>
+      </button>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <button data-page="home" onclick="goCust('home')">Home</button>
+        <button data-page="story" onclick="goCust('story')">Our story</button>
+        <button data-page="services" onclick="goCust('services')">Services</button>
+        <button data-page="gallery" onclick="goCust('gallery')">Gallery</button>
+        <button data-page="visit" onclick="goCust('visit')">Visit us</button>
+      </nav>
+      <div class="header-actions">
+        <button class="header-book" onclick="openBookingFlow()">Book an appointment <span aria-hidden="true">→</span></button>
+        <button id="menu-trigger" class="menu-trigger" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
+      </div>
+    </header>
+
+    <main id="view" class="view"></main>
+
+    <div id="drawer-backdrop" class="drawer-backdrop" onclick="toggleMenu()"></div>
+    <aside id="drawer" class="drawer" aria-label="Quick navigation">
+      <div class="row">
+        <span class="eyebrow">Explore ZEU</span>
+        <button class="menu-close" onclick="toggleMenu()" aria-label="Close menu">×</button>
+      </div>
+      <section class="drawer-roles" aria-label="Role switcher">
+        <span class="eyebrow">DEMO ROLE</span>
+        <div><button class="role-pill active" data-r="customer" onclick="setRole('customer')">Customer</button><button class="role-pill" data-r="chapster" onclick="setRole('chapster')">Chapster</button><button class="role-pill" data-r="owner" onclick="setRole('owner')">Owner</button></div>
+        <small>Shortcuts: Alt+1 Customer · Alt+2 Chapster · Alt+3 Owner</small>
+      </section>
+      <button onclick="goCust('home')">01 · Home <span>↗</span></button>
+      <button onclick="goCust('story')">02 · Our Story <span>↗</span></button>
+      <button onclick="goCust('services')">03 · Services <span>↗</span></button>
+      <button onclick="goCust('gallery')">04 · Lookbook / Gallery <span>↗</span></button>
+      <button onclick="goCust('visit')">05 · Visit Us <span>↗</span></button>
+      <button onclick="goCust('bookings')">06 · My Bookings <span>↗</span></button>
+      <button onclick="goCust('profile')">07 · Profile <span>↗</span></button>
+    </aside>
+
+    <nav id="cust-nav" class="nav" aria-label="Customer navigation">
+      <button class="on" data-t="home" onclick="goCust('home')"><span>⌂</span>Home</button>
+      <button data-t="services" onclick="goCust('services')"><span>✂</span>Services</button>
+      <button data-t="bookings" onclick="goCust('bookings')"><span>▣</span>Bookings</button>
+      <button data-t="profile" onclick="goCust('profile')"><span>◉</span>Profile</button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/data.js"></script>
+  <script src="js/customer.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/chapster.js"></script>
+  <script src="js/owner.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
