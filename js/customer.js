@@ -45,7 +45,7 @@ function renderCustomer() {
       <div class="value-strip"><span>✦ PRECISION IN EVERY CUT</span><span>✦ CONFIDENCE IN EVERY DETAIL</span><span>✦ THE ZEU STANDARD</span></div>
       <div class="section-head"><div><div class="eyebrow">YOUR NEXT MOMENT</div><h2 class="title-lg">Next appointment</h2></div><button class="text-link" onclick="goCust('bookings')">All bookings →</button></div>
       ${upcoming
-        ? `<div class="card-gold appointment"><div class="row"><span class="badge">YOUR CHAIR IS RESERVED</span><span class="tag ${tagClass(upcoming.status)}">${upcoming.status.toUpperCase()}</span></div><h3>${upcoming.service}</h3><p>${upcoming.date} · ${upcoming.time} · ${upcoming.chapster}</p><div class="row"><span class="muted">${upcoming.id}</span><strong class="gold">${rp(upcoming.price)}</strong></div></div>`
+        ? `<div class="card-gold appointment"><div class="row"><span class="badge">YOUR CHAIR IS RESERVED</span><div style="display:flex;gap:6px;align-items:center">${upcoming.paymentStatus === "Paid" ? `<span class="paid-pill">✓ PAID</span>` : ""}<span class="tag ${tagClass(upcoming.status)}">${upcoming.status.toUpperCase()}</span></div></div><h3>${upcoming.service}</h3><p>${upcoming.date} · ${upcoming.time} · ${upcoming.chapster}</p><div class="row"><span class="muted">${upcoming.id}${upcoming.paymentLabel ? ` · ${upcoming.paymentLabel}` : ""}</span><strong class="gold">${rp(upcoming.price)}</strong></div></div>`
         : `<div class="card"><p class="muted">A good moment for yourself is waiting.</p><button class="text-link" onclick="openBookingFlow()">Reserve your chair →</button></div>`}
       <div class="section-head"><div><div class="eyebrow">CONSIDERED SERVICES</div><h2 class="title-lg">The signature menu</h2></div><button class="text-link" onclick="goCust('services')">View all →</button></div>
       ${SERVICES.slice(0, 3).map((s, i) => `<article class="service-preview"><div class="service-index">0${i + 1}</div><div class="service-copy"><h3>${s.name}</h3><p>${s.min} MIN · ${s.cat.toUpperCase()}</p><span>${serviceBullets[i].slice(0, 2).join(" · ")}</span></div><div class="service-end"><strong>${rp(s.price)}</strong><button class="round-arrow" aria-label="Book ${s.name}" onclick="openBookingFlow('${s.name}')">→</button></div></article>`).join("")}
@@ -53,7 +53,7 @@ function renderCustomer() {
       ${renderLookbookPreview()}
       <div class="home-split">
         ${image("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=85", "Warmly lit ZEU barbershop interior", "photo feature-photo photo-labelled")}
-        <section class="quick-book"><div class="eyebrow">YOUR TIME, YOUR WAY</div><h2 class="editorial-title">Make time<br><em>for yourself.</em></h2><label>Service<select id="quick-service">${SERVICES.map(s => `<option value="${s.name}">${s.name}</option>`).join("")}</select></label><label>Preferred day<input id="quick-date" type="date" value="2026-12-11"></label><label>Time<select id="quick-time">${SLOTS.map(t => `<option>${t}</option>`).join("")}</select></label><button class="btn-gold" onclick="openBookingFlow(document.getElementById('quick-service').value,document.getElementById('quick-date').value,document.getElementById('quick-time').value)">Find your moment →</button></section>
+        <section class="quick-book"><div class="eyebrow">YOUR TIME, YOUR WAY</div><h2 class="editorial-title">Make time<br><em>for yourself.</em></h2><label>Service<select id="quick-service">${SERVICES.map(s => `<option value="${s.name}">${s.name}</option>`).join("")}</select></label><label>Preferred day<input id="quick-date" type="date" min="2020-01-01" max="2030-12-31" value="2026-12-11"></label><label>Time<select id="quick-time">${SLOTS.map(t => `<option>${t}</option>`).join("")}</select></label><button class="btn-gold" onclick="openBookingFlow(document.getElementById('quick-service').value,document.getElementById('quick-date').value,document.getElementById('quick-time').value)">Find your moment →</button></section>
       </div>
       <div class="section-head"><div><div class="eyebrow">MEET YOUR CRAFTSMEN</div><h2 class="title-lg">Our chapsters</h2></div></div>
       <div class="chap-grid">${CHAPSTERS.map(c => `<div class="card chap-card"><div class="avatar">${c.name[0]}</div><strong>${c.name}</strong><small>${c.specialty}</small><span class="gold">★ ${c.rating}</span></div>`).join("")}</div>
@@ -94,7 +94,7 @@ function renderCustomer() {
     v.innerHTML = `<div class="eyebrow">YOUR ZEU JOURNEY</div><h1 class="editorial-title">My<br><em>bookings.</em></h1>
       <div class="tabs">${tabs.map(t => `<button class="${state.tab === t ? "on" : ""}" onclick="state.tab='${t}';render()">${t}</button>`).join("")}</div>
       ${list.length
-        ? `<div class="bookings-grid">${list.map(b => `<div class="card"><div class="row"><span class="tag ${tagClass(b.status)}">${b.status.toUpperCase()}</span><span class="muted">${b.id}</span></div><h3>${b.service}</h3><p class="muted">${b.chapster} · ${b.date} · ${b.time}</p><div class="row"><span class="muted">${b.min} min</span><strong class="gold">${rp(b.price)}</strong></div>${b.status === "Upcoming" ? `<button class="btn-ghost cancel-btn" onclick="cancelBooking('${b.id}')">Cancel Booking</button>` : ""}</div>`).join("")}</div>`
+        ? `<div class="bookings-grid">${list.map(b => `<div class="card"><div class="row"><div style="display:flex;gap:6px;align-items:center"><span class="tag ${tagClass(b.status)}">${b.status.toUpperCase()}</span>${b.paymentStatus === "Paid" ? `<span class="paid-pill">✓ PAID</span>` : ""}</div><span class="muted">${b.id}</span></div><h3>${b.service}</h3><p class="muted">${b.chapster} · ${b.date} · ${b.time}</p><div class="row"><span class="muted">${b.min} min${b.paymentLabel ? ` · ${b.paymentLabel}` : ""}</span><strong class="gold">${rp(b.price)}</strong></div>${b.status === "Upcoming" ? `<button class="btn-ghost cancel-btn" onclick="cancelBooking('${b.id}')">Cancel Booking</button>` : ""}</div>`).join("")}</div>`
         : `<div class="card empty"><p>No ${state.tab.toLowerCase()} appointments yet.</p><button class="text-link" onclick="openBookingFlow()">Reserve a chair →</button></div>`}`;
   } else {
     const completed = state.bookings.filter(b => b.status === "Completed").length;
@@ -113,6 +113,7 @@ function cancelBooking(id) {
   const b = state.bookings.find(x => x.id === id);
   if (b && b.status === "Upcoming") {
     b.status = "Cancelled";
+    if (b.paymentStatus === "Paid") b.paymentStatus = "Refunded";
     render();
     toast("Booking cancelled");
   }

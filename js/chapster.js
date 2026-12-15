@@ -17,6 +17,7 @@
         <div class="kv"><span>Date & time</span><strong>${a.date} · ${a.time}</strong></div>
         <div class="kv"><span>Duration</span><strong>${a.min} min</strong></div>
         <div class="kv"><span>Price</span><strong class="gold">${rp(a.price)}</strong></div>
+        <div class="kv"><span>Payment</span><strong>${a.paymentLabel || "QRIS"} · <span class="paid-pill">✓ ${(a.paymentStatus || "Paid").toUpperCase()}</span></strong></div>
       </div>
       <div class="card"><div class="eyebrow">CUSTOMER NOTES</div><div class="notes-box">${a.note || "No special notes."}</div></div>
       ${a.status === "Upcoming" ? `<button class="btn-gold" onclick="setApptStatus('${a.id}','In Progress')">Start Appointment</button>` : ""}

@@ -21,14 +21,39 @@ const BUSY = {
 };
 
 const PAYMENTS = [
-  { id: "qris", label: "QRIS", sub: "Recommended • Instant verification" },
-  { id: "transfer", label: "Bank Transfer", sub: "BCA / Mandiri Virtual Account" },
-  { id: "ewallet", label: "E-Wallet", sub: "GoPay / OVO / DANA" }
+  {
+    id: "qris",
+    label: "QRIS",
+    sub: "Instant scan • All Indonesian banks & e-wallets",
+    badge: "RECOMMENDED",
+    channels: [{ id: "QRIS", color: "#C9A45C" }]
+  },
+  {
+    id: "transfer",
+    label: "Bank Transfer",
+    sub: "Virtual Account • Auto-verified",
+    channels: [
+      { id: "BCA", color: "#0066AE" },
+      { id: "Mandiri", color: "#003D79" },
+      { id: "BNI", color: "#F15A22" },
+      { id: "BRI", color: "#00529C" }
+    ]
+  },
+  {
+    id: "ewallet",
+    label: "E-Wallet",
+    sub: "Instant app approval",
+    channels: [
+      { id: "GoPay", color: "#00AED6" },
+      { id: "OVO", color: "#7C4DFF" },
+      { id: "DANA", color: "#118EEA" }
+    ]
+  }
 ];
 
 const INITIAL_BOOKINGS = [
-  { id: "ZEU-1042", customer: "Raka Pratama", phone: "+62 812-8890-1122", service: "The signature cut", chapster: "Alex", date: "11 Dec 2026", time: "14:00", min: 45, price: 150000, status: "Upcoming", note: "Low skin fade on sides, textured top." },
-  { id: "ZEU-1043", customer: "Dimas Saputra", phone: "+62 857-4410-9921", service: "The complete ZEU", chapster: "Miguel", date: "11 Dec 2026", time: "15:00", min: 75, price: 225000, status: "Upcoming", note: "Full grooming & scalp massage." },
-  { id: "ZEU-0987", customer: "Samuel Tan", phone: "+62 811-2233-4455", service: "The beard ritual", chapster: "Jordan", date: "28 Nov 2026", time: "13:00", min: 30, price: 100000, status: "Completed", note: "Clean beard line-up." },
-  { id: "ZEU-0921", customer: "Bima Nugraha", phone: "+62 813-5566-7788", service: "The scalp reset", chapster: "Chris", date: "04 Nov 2026", time: "10:00", min: 30, price: 110000, status: "Cancelled", note: "" }
+  { id: "ZEU-1042", customer: "Raka Pratama", phone: "+62 812-8890-1122", service: "The signature cut", chapster: "Alex", date: "11 Dec 2026", time: "14:00", min: 45, price: 150000, status: "Upcoming", note: "Low skin fade on sides, textured top.", payment: "qris", paymentLabel: "QRIS", paymentStatus: "Paid", paymentRef: "PAY-ZEU-481042" },
+  { id: "ZEU-1043", customer: "Dimas Saputra", phone: "+62 857-4410-9921", service: "The complete ZEU", chapster: "Miguel", date: "11 Dec 2026", time: "15:00", min: 75, price: 225000, status: "Upcoming", note: "Full grooming & scalp massage.", payment: "transfer", paymentLabel: "Bank Transfer · BCA", paymentStatus: "Paid", paymentRef: "PAY-ZEU-481043" },
+  { id: "ZEU-0987", customer: "Samuel Tan", phone: "+62 811-2233-4455", service: "The beard ritual", chapster: "Jordan", date: "28 Nov 2026", time: "13:00", min: 30, price: 100000, status: "Completed", note: "Clean beard line-up.", payment: "ewallet", paymentLabel: "E-Wallet · GoPay", paymentStatus: "Paid", paymentRef: "PAY-ZEU-480987" },
+  { id: "ZEU-0921", customer: "Bima Nugraha", phone: "+62 813-5566-7788", service: "The scalp reset", chapster: "Chris", date: "04 Nov 2026", time: "10:00", min: 30, price: 110000, status: "Cancelled", note: "", payment: "qris", paymentLabel: "QRIS", paymentStatus: "Refunded", paymentRef: "PAY-ZEU-480921" }
 ];
