@@ -17,9 +17,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 14px 20px;
-  border-bottom: 1px solid var(--line);
-  background: rgba(18, 18, 18, 0.92);
+  padding: 16px 20px;
+  background: rgba(18, 18, 18, 0.96);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
@@ -99,7 +98,7 @@
 
 .phone.booking-mode .view {
   max-width: 680px;
-  padding-bottom: 128px;
+  padding-bottom: 64px;
 }
 
 /* Editorial type, labels, and reusable controls. */
@@ -288,14 +287,13 @@
   position: relative;
   isolation: isolate;
   display: flex;
-  min-height: 390px;
+  min-height: 410px;
   flex-direction: column;
   justify-content: flex-end;
   overflow: hidden;
-  border: 1px solid rgba(201, 164, 92, 0.28);
-  border-radius: 6px;
-  background: linear-gradient(180deg, rgba(17, 17, 17, 0.15) 0%, rgba(17, 17, 17, 0.55) 48%, #13120f 100%), #211c15;
-  padding: 28px 22px 24px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(17, 17, 17, 0.12) 0%, rgba(17, 17, 17, 0.52) 48%, #121212 100%), #211c15;
+  padding: 32px 24px 28px;
 }
 
 .hero-image {
@@ -340,11 +338,10 @@
 .value-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
-  gap: 8px;
-  margin: 18px 0 28px;
-  border-bottom: 1px solid var(--line);
-  padding: 0 0 14px;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 36px;
+  padding: 6px 0;
 }
 
 .value-strip span {
@@ -358,19 +355,19 @@
 
 .card,
 .card-gold {
-  margin-bottom: 12px;
-  border-radius: 6px;
-  padding: 18px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  padding: 20px;
 }
 
 .card {
-  border: 1px solid var(--line);
-  background: linear-gradient(145deg, #1c1b18, #171614);
+  border: 1px solid rgba(245, 240, 230, 0.05);
+  background: linear-gradient(145deg, #1b1a17, #161513);
 }
 
 .card-gold {
-  border: 1px solid rgba(201, 164, 92, 0.45);
-  background: linear-gradient(135deg, #252118, #181714 72%);
+  border: 1px solid rgba(201, 164, 92, 0.36);
+  background: linear-gradient(135deg, #242017, #171613 74%);
 }
 
 .appointment h3 {
@@ -520,11 +517,10 @@
 }
 
 .quick-book {
-  margin: 26px 0;
-  padding: 22px 20px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: #1a1917;
+  margin: 28px 0;
+  padding: 26px 24px;
+  border-radius: 8px;
+  background: #191815;
 }
 
 .quick-book .editorial-title {
@@ -579,17 +575,18 @@ form label {
 /* Image containers remain intentional if the network is unavailable. */
 .photo {
   position: relative;
+  width: 100%;
   height: 230px;
   overflow: hidden;
-  border-radius: 6px;
-  background: linear-gradient(135deg, #32291b, #171717);
+  border-radius: 8px;
+  background: linear-gradient(135deg, #2b2419, #161513);
 }
 
 .photo::before {
   position: absolute;
   z-index: 1;
   inset: 0;
-  background: linear-gradient(180deg, rgba(18, 18, 18, 0.14) 0%, rgba(18, 18, 18, 0.68) 100%);
+  background: linear-gradient(180deg, rgba(18, 18, 18, 0.08) 0%, rgba(18, 18, 18, 0.78) 100%);
   pointer-events: none;
   content: "";
 }
@@ -597,31 +594,35 @@ form label {
 .photo img {
   position: absolute;
   inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
 .feature-photo {
-  height: 245px;
-  margin: 17px 0;
-  border: 1px solid var(--line);
+  height: auto;
+  aspect-ratio: 4 / 3;
+  min-height: 240px;
+  margin: 20px 0;
 }
 
 .photo-labelled::after {
   position: absolute;
   z-index: 2;
-  bottom: 14px;
-  left: 16px;
+  bottom: 16px;
+  left: 18px;
   color: var(--ivory);
-  font-size: 9px;
-  letter-spacing: 2px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 2.2px;
   content: "THE ZEU SPACE";
 }
 
 .look-thumb {
-  height: 112px;
-  margin-bottom: 8px;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 10px;
 }
 
 .look-card {
@@ -629,8 +630,9 @@ form label {
 }
 
 .look-card .photo {
-  height: 260px;
-  margin-bottom: 10px;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 12px;
 }
 
 .look-card h2 {
@@ -795,10 +797,10 @@ form label {
 
 .stat {
   min-width: 0;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: #1c1b18;
-  padding: 14px 8px;
+  border: 1px solid rgba(245, 240, 230, 0.05);
+  border-radius: 8px;
+  background: #1a1916;
+  padding: 16px 8px;
   text-align: center;
 }
 
@@ -1107,23 +1109,18 @@ form label {
   text-decoration: line-through;
 }
 
-/* Cleanly docked booking action bar — zero mid-scroll overlap. */
+/* Clean in-flow booking action bar — never floats over content while scrolling. */
 .sticky-summary {
-  position: sticky;
-  z-index: 25;
-  bottom: 0;
+  position: static;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
   margin: 28px 0 0;
-  padding: 14px 18px;
-  border: 1px solid rgba(201, 164, 92, 0.28);
-  border-radius: 12px;
-  background: rgba(20, 19, 17, 0.97);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.55);
+  padding: 16px 20px;
+  border: 1px solid rgba(201, 164, 92, 0.22);
+  border-radius: 10px;
+  background: #1a1916;
 }
 
 .sticky-summary > span {
@@ -1780,13 +1777,20 @@ form textarea {
   .home-split {
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
-    gap: 28px;
+    gap: 32px;
     align-items: stretch;
-    margin: 28px 0;
+    margin: 36px 0;
+  }
+  .home-split > *,
+  .story-grid > *,
+  .visit-grid > *,
+  .bookings-grid > * {
+    min-width: 0;
   }
   .home-split .feature-photo {
     height: 100%;
-    min-height: 340px;
+    min-height: 360px;
+    aspect-ratio: auto;
     margin: 0;
   }
   .home-split .quick-book {
@@ -1794,10 +1798,10 @@ form textarea {
   }
   .chap-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
+    gap: 16px;
   }
   .look-thumb {
-    height: 200px;
+    aspect-ratio: 4 / 3;
   }
   .services-grid {
     display: grid;
@@ -1805,10 +1809,10 @@ form textarea {
     gap: 20px 28px;
   }
   .services-grid .catalog-card {
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    background: var(--surface);
-    padding: 22px;
+    border: 1px solid rgba(245, 240, 230, 0.05);
+    border-radius: 8px;
+    background: #191815;
+    padding: 24px;
   }
   .look-grid {
     display: grid;
