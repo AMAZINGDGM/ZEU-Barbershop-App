@@ -22,7 +22,7 @@ function renderLookbookPreview() {
       <button class="text-link" onclick="goCust('gallery')">View all →</button>
     </div>
     <div class="home-look-grid">${looks.map(([name, url]) =>
-      `<article class="home-look">${image(`https://images.unsplash.com/${url}?auto=format&fit=crop&w=500&q=80`, name, "look-thumb")}<span>${name}</span></article>`
+      `<article class="home-look">${image(`https://images.unsplash.com/${url}?auto=format&fit=crop&w=600&q=80`, name, "photo look-thumb")}<span>${name}</span></article>`
     ).join("")}</div>
   </section>`;
 }

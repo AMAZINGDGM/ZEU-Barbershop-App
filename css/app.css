@@ -503,17 +503,22 @@
 .home-look-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  align-items: start;
+  gap: 12px;
 }
 
 .home-look {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   min-width: 0;
 }
 
 .home-look > span {
   display: block;
+  margin: 0;
   color: var(--ivory);
-  font: 14px / 1.15 var(--serif);
+  font: 15px / 1.25 var(--serif);
 }
 
 .quick-book {
@@ -620,9 +625,12 @@ form label {
 }
 
 .look-thumb {
+  position: relative;
+  width: 100%;
   height: auto;
   aspect-ratio: 4 / 3;
-  margin-bottom: 10px;
+  overflow: hidden;
+  margin-bottom: 0;
 }
 
 .look-card {
@@ -1799,6 +1807,11 @@ form textarea {
   .chap-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
+  }
+  .home-look-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
   }
   .look-thumb {
     aspect-ratio: 4 / 3;
